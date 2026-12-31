@@ -1,0 +1,40 @@
+[package]
+name = "clickhub"
+version = "0.2.0"
+edition = "2024"
+description = "Set up a Logitech G502 HERO, a Keychron K4 and PC lights on Windows, without the vendor apps"
+license = "MIT"
+repository = "https://github.com/rikzafm/ClickHub"
+publish = false
+default-run = "clickhub"
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = "0.4.46"
+dirs = "7.0.0"
+futures = { version = "0.3", default-features = false, features = ["std"] }
+gpui = { version = "0.3.0", default-features = false }
+gpui_platform = { version = "0.3.0", default-features = false }
+hidapi = "2.6.7"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+raw-window-handle = "0.6"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+unicode-segmentation = "1.12"
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Registry", "Win32_UI_Accessibility", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_UI_Input_KeyboardAndMouse", "Win32_Security_Authorization", "Win32_System_Com", "Win32_System_Diagnostics_ToolHelp", "Win32_System_IO", "Win32_System_Pipes", "Win32_System_Shutdown", "Win32_System_SystemInformation"] }
+
+[build-dependencies]
+embed-resource = "3.0"
+
+[dev-dependencies]
+gpui = { version = "0.3.0", default-features = false, features = ["test-support"] }
+gpui_platform = { version = "0.3.0", default-features = false, features = ["test-support"] }
+
+# Keep our own code quick to rebuild; only the dependencies are optimised in dev builds
+# where it matters for UI speed.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+strip = true

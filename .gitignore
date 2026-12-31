@@ -1,0 +1,19 @@
+/target
+
+# Design notes stay on this PC; only the logo is part of the project
+/design/*
+!/design/logo/
+
+# No photos or videos
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.heic
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi

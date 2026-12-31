@@ -1,0 +1,25 @@
+// GPUI loads the window icon from resource 1.
+1 ICON "clickhub.ico"
+// For the title bar when it is as orange as the logo.
+2 ICON "clickhub-cream.ico"
+
+1 VERSIONINFO
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "ClickHub"
+            VALUE "ProductName", "ClickHub"
+            VALUE "OriginalFilename", "clickhub.exe"
+            VALUE "FileVersion", "0.2.0"
+            VALUE "ProductVersion", "0.2.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
