@@ -306,6 +306,66 @@ async fn take(shot: Shot, folder: String, w: f32, h: f32, scale: f32, cx: &mut A
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The states shown in the README. Taken with `readme`.
+fn readme() -> Vec<Shot> {
+    vec![
+        Shot { offline: true, ..shot("r-mouse", |_, _, _| {}) },
+        Shot { slot: 2, ..shot("r-buttons", |v, _, _| {
+            v.state.rename_slot("Work");
+            for (button, mods, usage) in [(3, 1, 0x19), (4, 1, 0x06), (5, 8, 0x07), (6, 3, 0x17), (7, 1, 0x1a)] {
+                v.state.assign(0, button, Binding::Key { mods, usage });
+            }
+            v.state.assign(0, 8, Binding::Media(0xe2));
+            v.state.save();
+        }) },
+        Shot { slot: 0, ..shot("r-macro", |v, _, _| {
+            let key = |usage, down| Step::Key { usage, down };
+            let wait = Step::Delay;
+            let steps = vec![
+                key(0xe0, true), wait(60), key(0x06, true), wait(60), key(0x06, false), wait(60), key(0xe0, false), wait(60),
+                key(0xe2, true), wait(60), key(0x2b, true), wait(60), key(0x2b, false), wait(60), key(0xe2, false), wait(60),
+                key(0xe0, true), wait(60), key(0x19, true), wait(60), key(0x19, false), wait(60), key(0xe0, false),
+            ];
+            let id = v.state.new_macro();
+            v.state.rename_macro(id, "Copy across");
+            v.state.assign(0, 3, Binding::Macro(id));
+            v.show_page(Page::Macros);
+            v.show_macro(id);
+            v.state.replace_steps(id, steps);
+            v.state.save();
+        }) },
+        Shot { slot: 3, ..shot("r-speed", |v, _, _| {
+            v.show_page(Page::Speed);
+            for _ in 0..4 {
+                v.state.add_dpi();
+            }
+            for (at, dpi) in [400.0, 800.0, 1600.0, 3200.0, 6400.0].into_iter().enumerate() {
+                v.state.set_dpi(at, dpi);
+            }
+            v.state.save();
+        }) },
+        Shot { slot: 4, ..shot("r-apps", |v, _, _| {
+            for (exe, name, slot) in [("game.exe", "Elden Ring", 4), ("blender.exe", "Blender", 2), ("code.exe", "VS Code", 0)] {
+                v.state.set_app(exe, name, Some(slot));
+            }
+            v.state.set_app_keyboard("game.exe", "Elden Ring", Some(1));
+            v.state.set_app_keyboard("code.exe", "VS Code", Some(0));
+            v.show_page(Page::Settings);
+        }) },
+        shot("r-glow", |v, _, _| {
+            v.board.show_profile(1);
+            colors(v, clickhub::keyboard::Effect::Sideways);
+        }),
+        shot("r-keys", |v, _, _| {
+            keys(v);
+            v.board.copy_profile();
+            v.choose_key(0x4a);
+        }),
+        shot("r-pc", |v, _, _| parts(v)),
+        shot("r-pc-all", |v, _, _| v.show_page(Page::Pc)),
+    ]
+}
+
 /// Less common states. Taken with `extra`.
 fn extras() -> Vec<Shot> {
     fn plug(v: &mut View, name: &str, steps: Vec<Step>) {
@@ -653,7 +713,9 @@ fn main() {
         cx.spawn(async move |cx| {
             let chosen = |s: &Shot| wanted.is_empty() || wanted.iter().any(|w| s.name.contains(w.as_str()));
             let extra = wanted.iter().any(|w| w == "extra" || w.starts_with("x-") || w.starts_with("y-") || w.starts_with("z-") || w.starts_with("s-") || w.starts_with("k-"));
-            let all = if extra { extras() } else { shots() }.into_iter().filter(|s| wanted == ["extra"] || chosen(s)).map(|shot| {
+            let shown = wanted.iter().any(|w| w == "readme" || w.starts_with("r-"));
+            let all = if shown { readme() } else if extra { extras() } else { shots() };
+            let all = all.into_iter().filter(|s| wanted == ["extra"] || wanted == ["readme"] || chosen(s)).map(|shot| {
                 let folder = folder.clone();
                 cx.spawn(async move |cx| take(shot, folder, w, h, scale, cx).await)
             });

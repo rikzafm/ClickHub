@@ -4,7 +4,7 @@
 /design/*
 !/design/logo/
 
-# No photos or videos
+# No photos or videos, but for the pictures in the README, which the app draws itself
 *.png
 *.jpg
 *.jpeg
@@ -17,3 +17,4 @@
 *.mkv
 *.webm
 *.avi
+!/docs/images/*.webp

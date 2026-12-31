@@ -1,39 +1,77 @@
-<div align="center">
+<p align="center">
+  <img src="docs/images/hero.webp" width="100%" alt="ClickHub. Mouse, keys, lights. One small app. A Logitech G502 HERO, a Keychron K4 and a PC, as the app draws them.">
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="design/logo/clickhub-logo-on-dark.svg">
-  <img src="design/logo/clickhub-logo.svg" alt="ClickHub" width="420">
-</picture>
+<p align="center">
+  <b>ClickHub sets up a Logitech G502 HERO without G HUB, lights and remaps a Keychron K4,<br>
+  and runs the lights in your PC. For Windows, free and open source.</b>
+</p>
 
-### Your mouse, keyboard and PC lights in one small Windows app.
+<p align="center">
+  <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="#try-it-without-any-hardware"><b>Try the demo</b></a> &nbsp;·&nbsp;
+  <a href="#supported-hardware"><b>Supported hardware</b></a> &nbsp;·&nbsp;
+  <a href="#good-to-know"><b>Good to know</b></a> &nbsp;·&nbsp;
+  <a href="LICENSE"><b>MIT License</b></a>
+</p>
 
-Set up a **Logitech G502 HERO** without G HUB, light and remap a **Keychron K4**,<br>
-and control your **PC's lights**.
+<br>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff7f50?style=flat-square)](LICENSE)
-![Windows](https://img.shields.io/badge/Windows-x64-17120f?style=flat-square)
-[![Rust 1.101](https://img.shields.io/badge/Rust-1.101-17120f?style=flat-square&logo=rust)](rust-toolchain.toml)
-[![UI: GPUI](https://img.shields.io/badge/UI-GPUI-17120f?style=flat-square)](https://gpui.rs)
+<p align="center">
+  <img src="docs/images/buttons.webp" width="100%" alt="Give any button a job. The ClickHub window shows the mouse with a label on every button, such as Copy, Paste, Close tab and Mute.">
+</p>
 
-[**Install**](#install) · [**Try the demo**](#try-it-without-any-hardware) · [**Supported hardware**](#supported-hardware) · [**Good to know**](#good-to-know) · [**The code**](#the-code)
+Click a button on the drawing and pick what it does: a shortcut, a media key, a macro or an app. Hold G-Shift for a second
+layer. It is all **saved in the mouse**, so it works on any PC with nothing running, and ClickHub backs up the mouse's
+memory before every save.
 
-</div>
+<br>
 
----
+<p align="center">
+  <img src="docs/images/macro.webp" width="100%" alt="Macros you can see. A macro drawn as arches along the mouse's cable: Ctrl + C, Alt + Tab, Ctrl + V.">
+</p>
 
-## What it does
+Every key is an arch along the mouse's cable, from the moment it goes down to the moment it comes up. **Record** what you
+type, then drag an arch to change its timing. Play it once, while you hold the button, or until you press again.
 
-| 🖱️ Mouse | ⌨️ Keyboard | 🖥️ PC |
-| :--- | :--- | :--- |
-| **Buttons**: shortcuts, media keys and a second layer with G-Shift | **21 lighting modes**, from Solid to Rain and Snake | **Fan and graphics card lights**, together or part by part |
-| **Macros**: record, edit on a timeline, repeat or hold | **Key by key**: paint each key its own color | **Effects**: Solid, Breathing, Flash, Rainbow and more |
-| **Lights, DPI and report rate** for every profile | **Remapped keys** that can also run macros | **Temperatures** of the processor and graphics card |
-| **Up to 20 profiles**: five on the mouse, the rest on the PC | **Profiles** with their own light and keys | **Set again** after sign-in and sleep |
+<br>
 
-- 💾 **Saved in the mouse.** Its settings work on any PC, with nothing running.
-- 🎯 **Profiles per app.** Mouse and keyboard switch when an app comes to the front.
-- 🔔 **On-screen notice.** A new DPI or profile appears for a moment, and clicks go through it.
-- 🛟 **Backups.** The mouse's memory is copied before every save.
+<p align="center">
+  <img src="docs/images/speed.webp" width="49%" alt="Fast. Or precise. Five mouse speeds, from 400 to 6400 DPI.">
+  <img src="docs/images/apps.webp" width="49%" alt="Each app, its own setup. Blender, Elden Ring and VS Code, each with a mouse and keyboard profile.">
+</p>
+
+Set up to five speeds per profile, and keep **up to 20 profiles**: five on the mouse, the rest on the PC. Mouse and keyboard
+switch by themselves when an app comes to the front.
+
+<br>
+
+<p align="center">
+  <img src="docs/images/glow.webp" width="100%" alt="20 ways to shine. The keyboard lit in all colors, with the effect Sideways.">
+</p>
+
+Rain, Rings, Snake, Ripple and more, in one color or all of them. Or paint the keyboard **key by key**. The lights are kept
+in the keyboard, so they last without ClickHub, without power and over Bluetooth.
+
+<br>
+
+<p align="center">
+  <img src="docs/images/keys.webp" width="100%" alt="Any key, any job. The Home key is set to take a screenshot, picked from a list of shortcuts.">
+</p>
+
+Turn Home into a screenshot, Caps Lock into Backspace, or any key into a macro. Each keyboard profile has **its own keys and
+its own light**.
+
+<br>
+
+<p align="center">
+  <img src="docs/images/pc.webp" width="100%" alt="Your PC, part by part. A PC with its fans, graphics card and logo lit in different colors, and the temperatures of its processor and graphics card.">
+</p>
+
+Light the fans, the graphics card and its logo together or one by one, and see how warm things get. ClickHub sets the lights
+again when you sign in and after sleep.
+
+<br>
 
 ## Supported hardware
 
@@ -313,7 +351,7 @@ flowchart LR
 | Command | What it does |
 | :--- | :--- |
 | `cargo run --example demo` | The app with pretend devices |
-| `cargo run --example shots -- <folder>` | Draws the app's screens into a folder that exists |
+| `cargo run --example shots -- <folder>` | Draws the app's screens into a folder. Add `readme` for those used on this page |
 | `cargo run --example dump` | Saves the real mouse's memory; read-only |
 | `cargo run --example write_check` | Tests writing to the real mouse, on a blank, unused sector |
 | `cargo run --example keyboard_check` | Reads the real keyboard's memory. `-- save <folder>` and `-- restore <folder>` copy it and put it back |
